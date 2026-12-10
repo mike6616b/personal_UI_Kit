@@ -6,7 +6,7 @@
 |---|---|
 | `~/.claude/DESIGN.md`（本檔；實體檔在 `~/.claude/company/ui-kit/DESIGN.md`，以 symlink 連結） | 規則：做什麼、不做什麼、怎麼驗收 |
 | `~/.claude/company/ui-kit/tokens.css` | 數值：色、字、間距的唯一來源 |
-| `~/.claude/company/ui-kit/index.html` | 展示頁：依 tokens.css 實際呈現的範例 |
+| `~/.claude/company/ui-kit/index.html` | 展示頁：依 tokens.css 實際呈現的範例；線上版 https://mike6616b.github.io/personal_UI_Kit/ |
 | `~/.claude/company/ui-kit/check.js` | 檢查腳本：自動抓出違反禁用清單的 CSS／HTML |
 
 ## 0. 使用方式
