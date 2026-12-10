@@ -66,6 +66,7 @@
 - **C-07 MUST** 系統狀態與漲跌分開：錯誤用 `--color-err`（酒紅，不同於上漲的磚紅），完成用 `--color-accent`，不使用 `--color-down`（綠）表示成功。錯誤一律附文字標籤，不只靠色差區分。
 - **C-08 SHOULD** 面積占比約為：bg 45%、surface 25%、ink 10%、muted 6%、line 4%、accent／accent-fill 合計 ≤ 6%、狀態色合計 ≤ 2%。
 - **C-09 MUST** 同一視圖中 `--color-accent` 標示的焦點不超過一組（一個 KPI、一條折線或一列資料）。按鈕、連結、鍵盤焦點樣式、「完成」狀態標記不計入；同一指標同時出現在 KPI 與圖表上，算同一組。
+- **C-10 MUST** 強調與焦點不能只靠色相區分。淺色底色（`--color-accent-soft`、`--color-neutral-hover`）與周圍的明度差都很小，只能當輔助，必須再搭配字重、符號、文字、位置或尺寸其中一項。判斷方式：§12 灰階測試下仍分得出來。
 
 ## 3. 字體
 
@@ -158,13 +159,18 @@
 - **F-03 MUST** 錯誤時框線與提示改為 `--color-err`，提示寫出「錯在哪＋正確範例」。
 - **F-04 MUST** 日期區間用兩個日期選單（`<input type="date">`），分別標示「開始日期」「結束日期」，以 `<fieldset>`＋`<legend>` 包成一組，中間用「–」連接；結束日期不可早於開始日期（以 `min`／`max` 互相限制）。不用單一文字框輸入區間。日期選單上方放一組快速區間按鈕，預設四個：本月（當月 1 日至今天）、上月（上月 1 日至月底）、近 30 天（含今天往前 30 天）、今年至今（1/1 至今天）。點按鈕時同時填入開始與結束日期；目前區間符合某個按鈕時，該按鈕以 `aria-pressed="true"` 標示選取（`--color-accent` 底、`--color-surface` 字），手動改日期後若不再符合就取消選取。按鈕組為 1px `--border-strong` 相連的直角分段，不做膠囊形狀。結束日期上限為今天。
 - **F-06 MUST** 輸入框與下拉選單的狀態：預設 `line-strong` 框；hover `ink` 框；聚焦 `--focus-ring`；錯誤 `err` 框＋提示（F-03）；停用 `bg` 底、`line` 框、`muted` 字。框線粗細維持 1px，不因狀態改變尺寸。
-- **F-05 MUST** 下拉選單（`<select>`）使用 `appearance: none` 與自訂箭頭：箭頭 12×8px、`--color-muted`，距右邊框 `--space-4`（16px），右內距 `--space-7`（48px），避免文字壓到箭頭。
+- **F-05 MUST** 下拉選單不使用原生 `<select>` 的展開面板（系統樣式，與本 kit 風格不一致），改用自訂元件：
+  - 觸發鈕外觀同輸入框：高 40px、`--color-surface` 底、`--border-strong`、2px 圓角；右側箭頭 12×8px `--color-muted`，距右邊框 `--space-4`（16px），右內距 `--space-7`（48px）。hover 與展開時框線 `--color-ink`。
+  - 展開面板：觸發鈕下方 `--space-1`（4px）、與觸發鈕同寬、`--color-surface` 底、`--border-strong`、2px 圓角、**無陰影**；最高 240px，超過時面板內捲動。
+  - 選項：高 36px、左內距 `--space-3`、右內距 `--space-7`；hover 與鍵盤目前項 `--color-neutral-hover` 底；已選項 `--color-accent` 字、字重 500，右側 ✓（`--color-accent`），不使用 `--color-accent-soft` 底。
+  - 選項超過 15 個時改用可輸入搜尋的元件（另行設計），不把長清單塞進下拉。
+- **F-07 MUST** 自訂下拉要符合 WAI-ARIA listbox 模式：觸發鈕為 `<button>`，帶 `aria-haspopup="listbox"`、`aria-expanded`，以 `aria-labelledby` 同時指向標籤與目前值；面板 `role="listbox"`，選項 `role="option"`＋`aria-selected`，以 `aria-activedescendant` 標示目前項。鍵盤：↓／↑／Enter／Space 開啟；↑↓ 移動、Home／End 跳首尾、輸入首字跳選、Enter／Space 選取、Esc 關閉；選取或 Esc 後焦點回到觸發鈕；點面板外關閉。表單值放在 `<input type="hidden">`。
 
 ### 表格
 
 - **TB-01 MUST** 表頭 12px `--color-muted`，下方 1px `--color-line-strong`；資料列之間 1px `--color-line`；不使用斑馬紋、不畫直向格線。
 - **TB-02 MUST** 數字欄靠右、`tabular-nums`；單位寫在表頭（「業績（元）」），儲存格只放數字。
-- **TB-03 SHOULD** 強調列用 `--color-accent-soft` 底色，每張表最多一列。
+- **TB-03 SHOULD** 強調列用 `--color-accent-soft` 底色＋整列字重 `--weight-bold`，每張表最多一列。只換底色不夠：它與 `--color-surface` 的明度差只有 1.10:1，灰階下會消失（C-10）。
 
 ### KPI
 
@@ -341,4 +347,5 @@ node ~/.claude/company/ui-kit/check.js <檔案或資料夾>
 | 2026-12-10 | 錯誤色改為酒紅 #8E2C4A；圖表比較系列加深為 #6E7174；新增 `--font-slide-title` | ui-reviewer 審查：上漲與錯誤同色無法區分、比較系列壓在面積上對比不足、投影片標題中的數字不符 T-06 |
 | 2026-12-10 | UI Kit 納入 git repo `personal_UI_Kit`；DESIGN.md 實體檔移入 ui-kit 目錄，原路徑改為 symlink | 讓規範有版本紀錄，並可同步到其他裝置 |
 | 2026-12-10 | `Desktop/Claude/DESIGN.md` 改為指向本檔 | 移除重複內容，避免兩份規範分歧 |
+| 2026-12-10 | 下拉選單改為自訂 listbox 元件（F-05、F-07）；新增 C-10；強調列加粗 | 原生下拉面板是系統樣式，風格落差大；灰階測試發現強調列底色與一般列明度差只有 1.10:1 |
 | 2026-12-10 | 新增四個互動狀態 token 與 B-05／B-06／F-06；交付前檢查加入灰階測試 | 原規則只寫「hover 只變色」沒寫變成哪個色，AI 會自編色值；參考〈Color for Designers〉的狀態與灰階檢查建議 |
