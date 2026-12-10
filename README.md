@@ -2,7 +2,7 @@
 
 給 AI 與人共用的設計規範：文件是根，頁面依 tokens 實際呈現。
 
-展示頁：https://mike6616b.github.io/personal_UI_Kit/（GitHub Pages，push 到 main 後自動更新）
+展示頁：https://mike6616b.github.io/personal_UI_Kit/  （GitHub Pages，push 到 main 後自動更新）
 
 | 檔案 | 角色 |
 |---|---|
