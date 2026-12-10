@@ -21,7 +21,11 @@ p { margin:0; }
 .num { font-variant-numeric:tabular-nums; }
 .muted { color:var(--color-muted); }
 .small { font-size:var(--text-sm); }
-a { color:var(--color-accent); text-underline-offset:3px; }
+a { color:var(--color-accent); text-underline-offset:3px; transition:color var(--duration); }
+a:hover { color:var(--color-accent-hover); }
+a:active { color:var(--color-accent-pressed); }
+html.grayscale { filter:grayscale(1); }
+.gray-toggle { grid-column:1 / -1; justify-self:start; }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, .table-scroll:focus-visible { outline:var(--focus-ring); outline-offset:2px; }
 
 /* ---- 頁首 ---- */
@@ -70,15 +74,29 @@ section { display:grid; grid-template-columns:repeat(12, 1fr); gap:var(--space-5
 .btn { font:inherit; font-size:var(--text-sm); font-weight:var(--weight-medium); height:40px; padding:0 var(--space-4); border-radius:var(--radius); border:1px solid transparent; cursor:pointer; transition:background-color var(--duration), border-color var(--duration), color var(--duration); }
 .btn.sm { height:36px; padding:0 var(--space-3); }
 .btn.primary { background:var(--color-accent); color:var(--color-surface); }
-.btn.primary:hover { background:var(--color-deep); }
+.btn.primary:hover, .btn.primary.is-hover { background:var(--color-accent-hover); }
+.btn.primary:active, .btn.primary.is-active { background:var(--color-accent-pressed); }
 .btn.secondary { background:transparent; color:var(--color-ink); border-color:var(--color-line-strong); }
-.btn.secondary:hover { border-color:var(--color-ink); }
+.btn.secondary:hover, .btn.secondary.is-hover { background:var(--color-neutral-hover); border-color:var(--color-ink); }
+.btn.secondary:active, .btn.secondary.is-active { background:var(--color-neutral-pressed); border-color:var(--color-ink); }
 .btn.text { background:transparent; color:var(--color-accent); padding:0; text-decoration:underline; text-underline-offset:3px; }
+.btn.text:hover, .btn.text.is-hover { color:var(--color-accent-hover); }
+.btn.text:active, .btn.text.is-active { color:var(--color-accent-pressed); }
+.btn.is-focus { outline:var(--focus-ring); outline-offset:2px; }
 .btn[disabled] { color:var(--color-muted); border-color:var(--color-line); background:transparent; cursor:not-allowed; }
+.btn.text[disabled] { text-decoration:none; border-color:transparent; }
 .row { display:flex; flex-wrap:wrap; gap:var(--space-3); align-items:center; }
 .field { margin-bottom:var(--space-4); max-width:480px; }
 .field label { display:block; font-size:var(--text-sm); font-weight:var(--weight-medium); margin-bottom:var(--space-1); }
 .field input, .field select { width:100%; font:inherit; font-size:var(--text-sm); color:var(--color-ink); background:var(--color-surface); border:1px solid var(--color-line-strong); border-radius:var(--radius); height:40px; padding:0 var(--space-3); }
+.field input:hover, .field select:hover { border-color:var(--color-ink); }
+.field input:disabled, .field select:disabled { background:var(--color-bg); border-color:var(--color-line); color:var(--color-muted); cursor:not-allowed; }
+.state-grid { display:grid; grid-template-columns:auto repeat(5, minmax(0,1fr)); gap:var(--space-3) var(--space-4); align-items:center; font-size:var(--text-sm); }
+.state-grid .h { font-size:var(--text-xs); color:var(--color-muted); }
+.state-wrap { overflow-x:auto; }
+.field input.is-hover { border-color:var(--color-ink); }
+.field input.is-focus { outline:var(--focus-ring); outline-offset:2px; }
+.state-wrap .state-grid { min-width:560px; }
 .field select { appearance:none; -webkit-appearance:none; padding-right:var(--space-7);
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%235E6266' stroke-width='1.5'/%3E%3C/svg%3E");
   background-repeat:no-repeat; background-position:right var(--space-4) center; background-size:12px 8px; }
@@ -88,7 +106,10 @@ fieldset.field legend { padding:0; font-size:var(--text-sm); font-weight:var(--w
 .presets { display:flex; flex-wrap:wrap; margin-bottom:var(--space-2); border:1px solid var(--color-line-strong); border-radius:var(--radius); width:fit-content; max-width:100%; }
 .presets button { font:inherit; font-size:var(--text-xs); color:var(--color-ink); background:transparent; border:0; border-right:1px solid var(--color-line-strong); height:32px; padding:0 var(--space-3); cursor:pointer; transition:background-color var(--duration), color var(--duration); }
 .presets button:last-child { border-right:0; }
-.presets button:hover { background:var(--color-accent-soft); }
+.presets button:hover { background:var(--color-neutral-hover); }
+.presets button:active { background:var(--color-neutral-pressed); }
+.presets button[aria-pressed="true"]:hover { background:var(--color-accent-hover); }
+.presets button[aria-pressed="true"]:active { background:var(--color-accent-pressed); }
 .presets button[aria-pressed="true"] { background:var(--color-accent); color:var(--color-surface); }
 .range { display:grid; grid-template-columns:1fr auto 1fr; align-items:end; gap:var(--space-2); }
 .range .to { height:40px; line-height:40px; color:var(--color-muted); }
@@ -229,7 +250,8 @@ footer { margin-top:var(--space-8); padding-top:var(--space-4); border-top:1px s
 .workout-head > :last-child { width:88px; padding-left:var(--space-2); }
 .workout-actions { display:flex; }
 .workout-icon { display:grid; place-items:center; width:44px; height:44px; padding:0; border:0; border-radius:var(--radius); background:transparent; color:var(--color-ink); cursor:pointer; }
-.workout-icon:hover { background:var(--color-accent-soft); }
+.workout-icon:hover { background:var(--color-neutral-hover); }
+.workout-icon:active { background:var(--color-neutral-pressed); }
 .workout-icon:disabled { color:var(--color-muted); cursor:not-allowed; }
 .workout-icon svg { width:16px; height:16px; }
 .workout-edit { padding:var(--space-3) 0; border-bottom:var(--border); }
@@ -268,6 +290,7 @@ footer { margin-top:var(--space-8); padding-top:var(--space-4); border-top:1px s
     <a href="#color">色彩</a><a href="#type">字體</a><a href="#space">間距</a>
     <a href="#comp">元件</a><a href="#state">狀態</a><a href="#format">格式</a>
     <a href="#i18n">雙語</a><a href="#dont">對照</a><a href="#examples">範例</a><a href="#mobile-dense">手機密集操作</a>
+    <button id="gray-toggle" class="btn secondary sm gray-toggle" type="button" aria-pressed="false">灰階檢視</button>
   </nav>
 </header>
 
@@ -338,6 +361,16 @@ footer { margin-top:var(--space-8); padding-top:var(--space-4); border-top:1px s
       <button class="btn secondary" disabled>送出</button>
       <button class="btn secondary sm">重新整理</button>
     </div>
+
+    <h3 class="sub">互動狀態</h3>
+    <p class="small muted">每種按鈕與輸入框都要有這五種狀態，顏色只能取 <code class="tok">accent-hover</code>、<code class="tok">accent-pressed</code>、<code class="tok">neutral-hover</code>、<code class="tok">neutral-pressed</code>（B-05、F-06）。下表為靜態示意，上方按鈕可實際操作。</p>
+    <div class="state-wrap" role="group" aria-label="互動狀態示意"><div class="state-grid">
+      <div class="h">樣式</div><div class="h">預設</div><div class="h">hover</div><div class="h">按下</div><div class="h">鍵盤焦點</div><div class="h">停用</div>
+      <div>主要</div><div><button class="btn primary" tabindex="-1">查詢</button></div><div><button class="btn primary is-hover" tabindex="-1">查詢</button></div><div><button class="btn primary is-active" tabindex="-1">查詢</button></div><div><button class="btn primary is-focus" tabindex="-1">查詢</button></div><div><button class="btn primary" disabled tabindex="-1">查詢</button></div>
+      <div>次要</div><div><button class="btn secondary" tabindex="-1">匯出</button></div><div><button class="btn secondary is-hover" tabindex="-1">匯出</button></div><div><button class="btn secondary is-active" tabindex="-1">匯出</button></div><div><button class="btn secondary is-focus" tabindex="-1">匯出</button></div><div><button class="btn secondary" disabled tabindex="-1">匯出</button></div>
+      <div>文字</div><div><button class="btn text" tabindex="-1">清除</button></div><div><button class="btn text is-hover" tabindex="-1">清除</button></div><div><button class="btn text is-active" tabindex="-1">清除</button></div><div><button class="btn text is-focus" tabindex="-1">清除</button></div><div><button class="btn text" disabled tabindex="-1">清除</button></div>
+      <div>輸入框</div><div class="field" style="margin:0"><input class="" value="1,060,000" aria-label="金額範例" readonly tabindex="-1"></div><div class="field" style="margin:0"><input class="is-hover" value="1,060,000" aria-label="金額範例" readonly tabindex="-1"></div><div class="muted">—（無按下狀態）</div><div class="field" style="margin:0"><input class="is-focus" value="1,060,000" aria-label="金額範例" readonly tabindex="-1"></div><div class="field" style="margin:0"><input class="" value="1,060,000" aria-label="金額範例" readonly tabindex="-1" disabled></div>
+    </div></div>
 
     <h3 class="sub">表單</h3>
     <div class="two">
@@ -601,6 +634,10 @@ dA.addEventListener('change', syncRange); dB.addEventListener('change', syncRang
 syncRange();
 document.getElementById('space-body').innerHTML = [1,2,3,4,5,6,7,8,9].map(i=>
   `<div class="space-row"><code>--space-${i}</code><span class="num">${v('--space-'+i)}</span><i style="width:var(--space-${i})"></i></div>`).join('');
+</script>
+<script>
+const grayBtn=document.getElementById('gray-toggle');
+grayBtn.addEventListener('click',()=>{const on=document.documentElement.classList.toggle('grayscale');grayBtn.setAttribute('aria-pressed',String(on));});
 </script>
 <script src="mobile-dense.js"></script>
 </body>

@@ -13,7 +13,12 @@
   --color-line-strong:     #7C7E7F; /* 表單框線、表頭底線、基準軸 3.48:1 */
   --color-accent:          #2B6A7B; /* 深水色：焦點文字、按鈕、折線 5.19:1 */
   --color-accent-fill:     #9FD0DE; /* 水色：面積填色、深底上的焦點；淺底上不可當文字或細線 1.43:1 */
-  --color-accent-soft:     #DCEDF1; /* 強調列、選取狀態底色 */
+  --color-accent-soft:     #DCEDF1; /* 強調列、選取狀態底色（不用於 hover） */
+  /* 互動狀態：只取這四階，不另調深淺 */
+  --color-accent-hover:    #275766; /* 主要按鈕 hover 底、文字按鈕／連結 hover 字；surface 字 7.29:1 */
+  --color-accent-pressed:  #234552; /* 主要按鈕按下底、文字按鈕／連結按下字；surface 字 9.42:1 */
+  --color-neutral-hover:   #E5E4DF; /* 次要按鈕、圖示按鈕、分段按鈕 hover 底；ink 字 10.12:1 */
+  --color-neutral-pressed: #DBDBD5; /* 同上按下底；ink 字 9.26:1，line-strong 只有 2.93:1 故按下時框線改 ink */
   --color-up:              #A33A34; /* 上漲（紅），一律搭配 ▲ 5.58:1 */
   --color-down:            #4D6B35; /* 下跌（綠），一律搭配 ▼ 5.16:1 */
   --color-err:             #8E2C4A; /* 系統錯誤：酒紅，與上漲的磚紅區隔 6.87:1 */

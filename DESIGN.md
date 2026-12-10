@@ -38,7 +38,11 @@
 | `--color-line-strong` | #7C7E7F | 表單框線、表頭底線、圖表基準軸 | 3.48 | 否 |
 | `--color-accent` | #2B6A7B | 深水色：焦點數字、按鈕、連結、焦點折線 | 5.19 | 是 |
 | `--color-accent-fill` | #9FD0DE | 水色：面積填色、深底上的焦點 | 1.43 | 否（淺底上） |
-| `--color-accent-soft` | #DCEDF1 | 強調列、選取狀態底色 | — | — |
+| `--color-accent-soft` | #DCEDF1 | 強調列、選取狀態底色（不用於 hover） | — | — |
+| `--color-accent-hover` | #275766 | 主要按鈕 hover 底；文字按鈕、連結 hover 字 | 6.78 | 是 |
+| `--color-accent-pressed` | #234552 | 主要按鈕按下底；文字按鈕、連結按下字 | 8.76 | 是 |
+| `--color-neutral-hover` | #E5E4DF | 次要、圖示、分段按鈕 hover 底 | — | — |
+| `--color-neutral-pressed` | #DBDBD5 | 次要、圖示、分段按鈕按下底 | — | — |
 | `--color-up` | #A33A34 | 上漲（紅） | 5.58 | 是 |
 | `--color-down` | #4D6B35 | 下跌（綠） | 5.16 | 是 |
 | `--color-err` | #8E2C4A | 系統錯誤（酒紅，與上漲的磚紅區隔） | 6.87 | 是 |
@@ -135,6 +139,17 @@
 - **B-02 MUST** 三種樣式：主要（`--color-accent` 底、`--color-surface` 字）、次要（透明底、`--border-strong`、`--color-ink` 字）、文字（`--color-accent` 字加底線）。同一區塊（以分隔線或標題劃分的一個視覺群組）主要按鈕最多一個。
 - **B-03 MUST** 按鈕文字是動詞或動詞片語（「匯出 CSV」，不寫「點這裡」）；不設固定寬度。
 - **B-04 MUST** 不放圖示，除非該操作沒有文字也能被理解（關閉、展開）。
+- **B-05 MUST** 每種按鈕都要有五種狀態，顏色只能取下表，不自行調深或調淺。狀態之間只變色，不位移、不縮放、不加陰影；轉場 `--duration`。
+
+| 樣式 | 預設 | hover | 按下（`:active`） | 鍵盤焦點（`:focus-visible`） | 停用 |
+|---|---|---|---|---|---|
+| 主要 | `accent` 底、`surface` 字 | `accent-hover` 底 | `accent-pressed` 底 | `--focus-ring`，外距 2px | 透明底、`line` 框、`muted` 字 |
+| 次要 | 透明底、`line-strong` 框、`ink` 字 | `neutral-hover` 底、`ink` 框 | `neutral-pressed` 底、`ink` 框 | 同上 | 同上 |
+| 文字 | `accent` 字＋底線 | `accent-hover` 字 | `accent-pressed` 字 | 同上 | `muted` 字、無底線 |
+| 圖示／分段 | 透明底、`ink` 圖示 | `neutral-hover` 底 | `neutral-pressed` 底 | 同上 | `muted` 圖示 |
+| 分段（已選取） | `accent` 底、`surface` 字 | `accent-hover` 底 | `accent-pressed` 底 | 同上 | — |
+
+- **B-06 MUST** hover 底色不使用 `--color-accent-soft`；它保留給「選取中」與強調列，hover 與選取必須看得出差別。停用狀態同時設 `disabled`（或 `aria-disabled="true"`）與 `cursor: not-allowed`，不只靠變淡。
 
 ### 表單
 
@@ -142,6 +157,7 @@
 - **F-02 MUST** 標籤在輸入框上方，不使用 placeholder 取代標籤；格式範例寫在下方提示文字。
 - **F-03 MUST** 錯誤時框線與提示改為 `--color-err`，提示寫出「錯在哪＋正確範例」。
 - **F-04 MUST** 日期區間用兩個日期選單（`<input type="date">`），分別標示「開始日期」「結束日期」，以 `<fieldset>`＋`<legend>` 包成一組，中間用「–」連接；結束日期不可早於開始日期（以 `min`／`max` 互相限制）。不用單一文字框輸入區間。日期選單上方放一組快速區間按鈕，預設四個：本月（當月 1 日至今天）、上月（上月 1 日至月底）、近 30 天（含今天往前 30 天）、今年至今（1/1 至今天）。點按鈕時同時填入開始與結束日期；目前區間符合某個按鈕時，該按鈕以 `aria-pressed="true"` 標示選取（`--color-accent` 底、`--color-surface` 字），手動改日期後若不再符合就取消選取。按鈕組為 1px `--border-strong` 相連的直角分段，不做膠囊形狀。結束日期上限為今天。
+- **F-06 MUST** 輸入框與下拉選單的狀態：預設 `line-strong` 框；hover `ink` 框；聚焦 `--focus-ring`；錯誤 `err` 框＋提示（F-03）；停用 `bg` 底、`line` 框、`muted` 字。框線粗細維持 1px，不因狀態改變尺寸。
 - **F-05 MUST** 下拉選單（`<select>`）使用 `appearance: none` 與自訂箭頭：箭頭 12×8px、`--color-muted`，距右邊框 `--space-4`（16px），右內距 `--space-7`（48px），避免文字壓到箭頭。
 
 ### 表格
@@ -300,6 +316,7 @@ node ~/.claude/company/ui-kit/check.js <檔案或資料夾>
 ### 目視驗證
 
 - 實際截圖看過畫面（桌機寬與 375px 手機寬各一次），不能只靠 DOM 量測。
+- **灰階測試**：把畫面轉成灰階（瀏覽器開發者工具加 `filter: grayscale(1)`，或展示頁右上的「灰階檢視」），再回答一次人工檢查第 3 題。焦點、按鈕狀態、漲跌、錯誤仍要分得出來；分不出來代表太依賴顏色，要補符號、文字、字重或明暗差。
 - 用英文內容檢查一次版面。
 
 ## 13. 外部資源
@@ -324,3 +341,4 @@ node ~/.claude/company/ui-kit/check.js <檔案或資料夾>
 | 2026-12-10 | 錯誤色改為酒紅 #8E2C4A；圖表比較系列加深為 #6E7174；新增 `--font-slide-title` | ui-reviewer 審查：上漲與錯誤同色無法區分、比較系列壓在面積上對比不足、投影片標題中的數字不符 T-06 |
 | 2026-12-10 | UI Kit 納入 git repo `personal_UI_Kit`；DESIGN.md 實體檔移入 ui-kit 目錄，原路徑改為 symlink | 讓規範有版本紀錄，並可同步到其他裝置 |
 | 2026-12-10 | `Desktop/Claude/DESIGN.md` 改為指向本檔 | 移除重複內容，避免兩份規範分歧 |
+| 2026-12-10 | 新增四個互動狀態 token 與 B-05／B-06／F-06；交付前檢查加入灰階測試 | 原規則只寫「hover 只變色」沒寫變成哪個色，AI 會自編色值；參考〈Color for Designers〉的狀態與灰階檢查建議 |
