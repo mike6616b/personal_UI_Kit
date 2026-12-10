@@ -50,7 +50,7 @@
   --text-lg:  20px; /* 區塊標題 */
   --text-xl:  24px; /* 頁面次標題 */
   --text-2xl: 32px; /* 頁面標題、KPI 數字 */
-  --text-3xl: 40px; /* 文件站首頁標題（每頁最多一處） */
+  --text-3xl: 40px; /* 文件站首頁標題、焦點 KPI 數字（各每頁最多一處） */
 
   --leading-tight: 1.25; /* 標題 */
   --leading-body:  1.6;  /* 中文內文 */

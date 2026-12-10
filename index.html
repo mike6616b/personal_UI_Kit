@@ -145,6 +145,9 @@ table.data th:last-child, table.data td:last-child { padding-right:var(--space-2
 .kpi .label { font-size:var(--text-sm); color:var(--color-muted); }
 .kpi .value { font-family:var(--font-serif); font-weight:var(--weight-bold); font-size:var(--text-2xl); line-height:var(--leading-tight); margin-top:var(--space-1); font-variant-numeric:tabular-nums; }
 .kpi .value.focus { color:var(--color-accent); }
+/* 焦點 KPI（K-03）：放第一個、數字大一級；accent 在灰階下比 ink 淡，靠尺寸與位置維持焦點（C-10） */
+.kpi.lead .value { font-size:var(--text-3xl); }
+.kpis:has(> .kpi.lead) { grid-template-columns:minmax(max-content, 1.6fr) repeat(3, minmax(0, 1fr)); }
 .kpi .unit { font-family:var(--font-sans); font-weight:var(--weight-regular); font-size:var(--text-sm); color:var(--color-muted); margin-left:var(--space-1); }
 .kpi .delta { font-size:var(--text-sm); margin-top:var(--space-1); font-variant-numeric:tabular-nums; }
 .up { color:var(--color-up); } .down { color:var(--color-down); } .flat { color:var(--color-muted); }
@@ -244,12 +247,19 @@ footer { margin-top:var(--space-8); padding-top:var(--space-4); border-top:1px s
   .kpis { grid-template-columns:1fr 1fr; }
   .kpi:nth-child(3) { padding-left:0; border-left:0; }
   .kpi:nth-child(n+3) { border-top:1px solid var(--color-line); }
+  /* 有焦點 KPI 時：焦點獨佔一列，其餘三個並排 */
+  .kpis:has(> .kpi.lead) { grid-template-columns:repeat(3, minmax(0, 1fr)); }
+  .kpis:has(> .kpi.lead) .kpi { padding-left:var(--space-4); border-left:1px solid var(--color-line); border-top:1px solid var(--color-line); }
+  .kpis:has(> .kpi.lead) .kpi.lead { grid-column:1 / -1; padding-left:0; border-left:0; border-top:0; }
+  .kpis:has(> .kpi.lead) .kpi:nth-child(2) { padding-left:0; border-left:0; }
   .swatches .use-col { display:none; }
 }
 @media (max-width: 480px) {
   .kpis { grid-template-columns:1fr; }
   .kpi, .kpi + .kpi { padding-left:0; border-left:0; }
   .kpi + .kpi { border-top:1px solid var(--color-line); }
+  .kpis:has(> .kpi.lead) { grid-template-columns:1fr; }
+  .kpis:has(> .kpi.lead) .kpi { padding-left:0; border-left:0; }
 }
 
 /* ---- 手機密集操作示範 ---- */
@@ -418,7 +428,7 @@ footer { margin-top:var(--space-8); padding-top:var(--space-4); border-top:1px s
 
     <h3 class="sub">KPI</h3>
     <div class="kpis">
-      <div class="kpi"><div class="label">本月業績</div><div class="value focus">12,480,350<span class="unit">元</span></div><div class="delta up">▲ 4.2%　較上月</div></div>
+      <div class="kpi lead"><div class="label">本月業績</div><div class="value focus">12,480,350<span class="unit">元</span></div><div class="delta up">▲ 4.2%　較上月</div></div>
       <div class="kpi"><div class="label">新增會員</div><div class="value">1,284<span class="unit">人</span></div><div class="delta down">▼ 1.8%　較上月</div></div>
       <div class="kpi"><div class="label">出貨件數</div><div class="value">8,921<span class="unit">件</span></div><div class="delta up">▲ 0.6%　較上月</div></div>
       <div class="kpi"><div class="label">活躍據點</div><div class="value">312<span class="unit">個</span></div><div class="delta flat">— 持平</div></div>
@@ -531,7 +541,7 @@ footer { margin-top:var(--space-8); padding-top:var(--space-4); border-top:1px s
       <div class="small muted num">2026/11/01 – 2026/11/30　·　資料更新 2026/12/01 09:30</div>
     </div>
     <div class="kpis">
-      <div class="kpi"><div class="label">本月業績</div><div class="value focus">12,480,350<span class="unit">元</span></div><div class="delta up">▲ 4.2%　較上月</div></div>
+      <div class="kpi lead"><div class="label">本月業績</div><div class="value focus">12,480,350<span class="unit">元</span></div><div class="delta up">▲ 4.2%　較上月</div></div>
       <div class="kpi"><div class="label">新增會員</div><div class="value">1,284<span class="unit">人</span></div><div class="delta down">▼ 1.8%　較上月</div></div>
       <div class="kpi"><div class="label">出貨件數</div><div class="value">8,921<span class="unit">件</span></div><div class="delta up">▲ 0.6%　較上月</div></div>
       <div class="kpi"><div class="label">活躍據點</div><div class="value">312<span class="unit">個</span></div><div class="delta flat">— 持平</div></div>
