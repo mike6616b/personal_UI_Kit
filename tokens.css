@@ -1,0 +1,78 @@
+/*
+ * UI Kit tokens — 唯一的色值、字體、間距來源。
+ * 規則與用途說明見 ~/.claude/DESIGN.md；兩者衝突時以本檔數值為準，並回頭修正文件。
+ * 對比度皆以 --color-bg（#EEEDE8）為底計算，標註於行尾。
+ */
+:root {
+  /* ---- 色彩：石與水 ---- */
+  --color-bg:              #EEEDE8; /* 主背景，大面積底色 */
+  --color-surface:         #F6F5F1; /* 表格、面板、輸入框底 */
+  --color-ink:             #2F3236; /* 主要文字 10.99:1 */
+  --color-muted:           #5E6266; /* 次要文字、軸標籤 5.25:1 */
+  --color-line:            #D3D3CD; /* 細分隔線（裝飾性，不承載資訊） */
+  --color-line-strong:     #7C7E7F; /* 表單框線、表頭底線、基準軸 3.48:1 */
+  --color-accent:          #2B6A7B; /* 深水色：焦點文字、按鈕、折線 5.19:1 */
+  --color-accent-fill:     #9FD0DE; /* 水色：面積填色、深底上的焦點；淺底上不可當文字或細線 1.43:1 */
+  --color-accent-soft:     #DCEDF1; /* 強調列、選取狀態底色 */
+  --color-up:              #A33A34; /* 上漲（紅），一律搭配 ▲ 5.58:1 */
+  --color-down:            #4D6B35; /* 下跌（綠），一律搭配 ▼ 5.16:1 */
+  --color-err:             #8E2C4A; /* 系統錯誤：酒紅，與上漲的磚紅區隔 6.87:1 */
+  --color-warn:            #86641C; /* 注意、資料延遲 4.65:1 */
+  --color-deep:            #1F3540; /* 投影片封面、深色區塊 */
+  --color-on-deep:         #EEEDE8; /* 深底上的主要文字 10.91:1（對 deep） */
+  --color-on-deep-muted:   #A9B6BC; /* 深底上的次要文字 6.16:1（對 deep） */
+  --color-accent-on-deep:  #9FD0DE; /* 深底上的焦點 7.65:1（對 deep） */
+  --color-series-2:        #6E7174; /* 圖表比較系列（灰）4.19:1；壓在 40% 水色面積上仍 3.63:1 */
+  --color-series-3:        #B4B6B5; /* 圖表背景系列、面積（不承載唯一資訊） */
+  --color-overlay:         rgba(31, 53, 64, .45); /* 對話框遮罩，取自 --color-deep */
+
+  /* ---- 字體 ---- */
+  --font-serif: "Noto Serif TC", "Songti TC", serif;                 /* 中文標題；dashboard KPI 主角數字 */
+  --font-sans:  "Montserrat", "Noto Sans TC", "PingFang TC", sans-serif; /* 內文：拉丁字與數字走 Montserrat，中文落到 Noto Sans TC */
+  --font-num:   "Montserrat", "Noto Sans TC", sans-serif;             /* 投影片所有數字 */
+  --font-slide-title: "Montserrat", "Noto Serif TC", serif;          /* 投影片標題：中文走襯線，標題內的數字與英文走 Montserrat */
+  --font-mono:  ui-monospace, "SF Mono", Menlo, monospace;            /* 只用於程式碼區塊 */
+
+  --weight-regular: 400;
+  --weight-medium:  500;
+  --weight-bold:    700; /* Noto Serif TC 標題；Montserrat 大數字用 600 */
+  --weight-num:     600;
+
+  /* 介面字級（dashboard／小工具／文件） */
+  --text-xs:  12px; /* 註解、圖表軸、表格輔助 */
+  --text-sm:  14px; /* 表格、表單、次要內文 */
+  --text-md:  16px; /* 預設內文 */
+  --text-lg:  20px; /* 區塊標題 */
+  --text-xl:  24px; /* 頁面次標題 */
+  --text-2xl: 32px; /* 頁面標題、KPI 數字 */
+  --text-3xl: 40px; /* 文件站首頁標題（每頁最多一處） */
+
+  --leading-tight: 1.25; /* 標題 */
+  --leading-body:  1.6;  /* 中文內文 */
+
+  /* ---- 間距：4px 節奏 ---- */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  24px;
+  --space-6:  32px;
+  --space-7:  48px;
+  --space-8:  64px;
+  --space-9:  96px;
+
+  /* ---- 形狀與動效 ---- */
+  --radius:        2px;  /* 唯一允許的圓角；版面容器用 0 */
+  --border:        1px solid var(--color-line);
+  --border-strong: 1px solid var(--color-line-strong);
+  --focus-ring:    2px solid var(--color-accent);
+  --duration:      150ms; /* 唯一允許的轉場時間，只用於 color／background-color／border-color */
+
+  /* ---- 版面 ---- */
+  --content-max:  1200px; /* dashboard／工具 */
+  --prose-max:    40em;   /* 文件內文行寬（約 40 個中文字） */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration: 0ms; }
+}

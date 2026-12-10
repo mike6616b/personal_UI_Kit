@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI Kit｜配色提案 Palette options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* ---- 三組候選 token：只有色值不同，名稱與用途一致 ---- */
+:root, [data-palette="a"] {
+  --bg:#F3F0E9; --surface:#F9F7F2; --ink:#34322D; --muted:#64605A;
+  --line:#D8D2C6; --line-strong:#8F887C; --accent:#2E4A68; --accent-soft:#E2E7EC;
+  --up:#A2402F; --down:#3F6E4C; --err:#A2402F; --accent-fill:#C9D6E3; --warn:#8E6516; --deep:#1F2E3F; --on-deep:#F3F0E9; --accent-on-deep:#9FB6CF;
+  --series-2:#9C968B; --series-3:#C4BEB2;
+}
+[data-palette="b"] {
+  --bg:#F1EBE3; --surface:#F8F3ED; --ink:#3A2E26; --muted:#6E6158;
+  --line:#DCD0C3; --line-strong:#8E7E6E; --accent:#0D6878; --accent-soft:#DCE8E7;
+  --up:#A23E3A; --down:#4A6B3A; --err:#A23E3A; --accent-fill:#B5D8DA; --warn:#855C14; --deep:#2E2520; --on-deep:#F1EBE3; --accent-on-deep:#7FC0C8;
+  --series-2:#A39484; --series-3:#CBBEB0;
+}
+[data-palette="c"] {
+  --bg:#EEEDE8; --surface:#F6F5F1; --ink:#2F3236; --muted:#5E6266;
+  --line:#D3D3CD; --line-strong:#828484; --accent:#6B3D58; --accent-soft:#EAE1E5;
+  --up:#A33A34; --down:#3D6B55; --err:#A33A34; --accent-fill:#DCC9D3; --warn:#86641C; --deep:#26272B; --on-deep:#EEEDE8; --accent-on-deep:#C9A3BA;
+  --series-2:#94979A; --series-3:#C2C3C0;
+}
+[data-palette="d"] {
+  --bg:#EEEDE8; --surface:#F6F5F1; --ink:#2F3236; --muted:#5E6266;
+  --line:#D3D3CD; --line-strong:#828484; --accent:#2B6A7B; --accent-soft:#DCEDF1; --accent-fill:#9FD0DE;
+  --up:#A33A34; --down:#4D6B35; --err:#A33A34; --warn:#86641C; --deep:#1F3540; --on-deep:#EEEDE8; --accent-on-deep:#9FD0DE;
+  --series-2:#94979A; --series-3:#C2C3C0;
+}
+:root {
+  --font-serif:"Noto Serif TC", serif;
+  /* 拉丁字與數字走 Montserrat，中文自動落到 Noto Sans TC */
+  --font-sans:"Montserrat", "Noto Sans TC", sans-serif;
+  --radius:2px;
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--font-sans); font-size:15px; line-height:1.6; }
+.wrap { max-width:1200px; margin:0 auto; padding:48px 40px 96px; }
+h1,h2,h3 { font-family:var(--font-serif); font-weight:700; margin:0; line-height:1.25; }
+.en { font-family:"Montserrat", sans-serif; font-weight:500; color:var(--muted); font-size:12px; letter-spacing:.04em; text-transform:uppercase; }
+.num { font-variant-numeric:tabular-nums; }
+hr { border:0; border-top:1px solid var(--line); margin:0; }
+
+header.top { display:grid; grid-template-columns:1fr auto; align-items:end; gap:24px; padding-bottom:24px; border-bottom:1px solid var(--ink); }
+header.top h1 { font-size:40px; }
+header.top p { margin:8px 0 0; color:var(--muted); }
+.switch { display:flex; border:1px solid var(--line-strong); border-radius:var(--radius); }
+.switch button { font:inherit; font-size:14px; background:transparent; color:var(--ink); border:0; padding:8px 16px; cursor:pointer; border-right:1px solid var(--line-strong); }
+.switch button:last-child { border-right:0; }
+.switch button[aria-pressed="true"] { background:var(--ink); color:var(--bg); }
+.switch button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+
+section { padding-top:56px; }
+.sec-head { display:grid; grid-template-columns:200px 1fr; gap:32px; margin-bottom:24px; }
+.sec-head .idx { font-family:var(--font-serif); font-size:14px; color:var(--muted); }
+.sec-head h2 { font-size:24px; }
+.sec-head p { margin:4px 0 0; color:var(--muted); max-width:60ch; }
+
+/* ---- 色票比較：三欄並排，每欄自帶 palette ---- */
+.compare { display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--line); }
+.pal { padding:24px 24px 24px 0; background:var(--bg); color:var(--ink); }
+.pal + .pal { padding-left:24px; border-left:1px solid var(--line); }
+.pal h3 { font-size:22px; }
+.pal .desc { color:var(--muted); font-size:14px; margin:6px 0 20px; min-height:4.8em; }
+.ratio { display:flex; height:40px; margin-bottom:16px; border:1px solid var(--line); }
+.ratio span { display:block; }
+.sw { display:grid; grid-template-columns:28px 1fr auto; gap:12px; align-items:center; padding:7px 0; border-top:1px solid var(--line); font-size:13px; }
+.sw i { width:28px; height:20px; display:block; border:1px solid var(--line); }
+.sw b { font-weight:500; }
+.sw small { color:var(--muted); font-size:12px; }
+.sw code { font-family:"Montserrat",monospace; font-size:12px; color:var(--muted); }
+
+/* ---- Dashboard 示範 ---- */
+.dash { background:var(--surface); border:1px solid var(--line); }
+.dash-head { display:flex; justify-content:space-between; align-items:baseline; padding:20px 24px; border-bottom:1px solid var(--line); gap:16px; flex-wrap:wrap; }
+.dash-head h3 { font-size:20px; }
+.dash-head .meta { color:var(--muted); font-size:13px; }
+.kpis { display:grid; grid-template-columns:repeat(4,1fr); border-bottom:1px solid var(--line); }
+.kpi { padding:20px 24px; }
+.kpi + .kpi { border-left:1px solid var(--line); }
+.kpi .label { font-size:13px; color:var(--muted); }
+.kpi .value { font-family:var(--font-serif); font-size:30px; font-weight:700; line-height:1.2; margin-top:6px; }
+.kpi .value.focus { color:var(--accent); }
+.kpi .unit { font-family:var(--font-sans); font-size:14px; font-weight:400; color:var(--muted); margin-left:4px; }
+.kpi .delta { font-size:13px; margin-top:4px; }
+.up { color:var(--up); } .down { color:var(--down); }
+.dash-body { display:grid; grid-template-columns:1.35fr 1fr; }
+.chart { padding:20px 24px; border-right:1px solid var(--line); }
+.chart .legend { display:flex; gap:20px; font-size:12px; color:var(--muted); margin-bottom:8px; }
+.chart .legend span::before { content:""; display:inline-block; width:16px; height:0; border-top:2px solid; vertical-align:middle; margin-right:6px; }
+.chart .legend .l1::before { border-color:var(--accent); }
+.chart .legend .l2::before { border-color:var(--series-2); border-top-style:dashed; }
+svg text { font-family:"Montserrat",sans-serif; font-size:11px; fill:var(--muted); }
+table { width:100%; border-collapse:collapse; font-size:14px; }
+th { text-align:left; font-weight:500; color:var(--muted); font-size:12px; padding:10px 24px 8px; border-bottom:1px solid var(--line-strong); }
+td { padding:9px 24px; border-bottom:1px solid var(--line); }
+th.r, td.r { text-align:right; font-variant-numeric:tabular-nums; }
+tr.hl td { background:var(--accent-soft); }
+
+/* ---- 工具 / 狀態 ---- */
+.tools { display:grid; grid-template-columns:1fr 1fr; gap:0; border-top:1px solid var(--line); }
+.tools > div { padding:24px 32px 24px 0; }
+.tools > div + div { padding-left:32px; padding-right:0; border-left:1px solid var(--line); }
+.field { margin-bottom:16px; }
+.field label { display:block; font-size:13px; font-weight:500; margin-bottom:6px; }
+.field label .en { margin-left:6px; text-transform:none; letter-spacing:0; font-weight:400; }
+.field input, .field select { width:100%; font:inherit; font-size:14px; color:var(--ink); background:var(--surface); border:1px solid var(--line-strong); border-radius:var(--radius); padding:8px 10px; }
+.field input:focus { outline:2px solid var(--accent); outline-offset:1px; }
+.field .hint { font-size:12px; color:var(--muted); margin-top:4px; }
+.field.err input { border-color:var(--err); }
+.field.err .hint { color:var(--err); }
+.btns { display:flex; gap:12px; flex-wrap:wrap; }
+.btn { font:inherit; font-size:14px; font-weight:500; padding:9px 18px; border-radius:var(--radius); cursor:pointer; border:1px solid transparent; }
+.btn.primary { background:var(--accent); color:var(--surface); }
+.btn.secondary { background:transparent; color:var(--ink); border-color:var(--line-strong); }
+.btn.text { background:transparent; color:var(--accent); padding-left:0; padding-right:0; text-decoration:underline; text-underline-offset:3px; }
+.state { display:grid; grid-template-columns:72px 1fr; gap:12px; padding:12px 0; border-top:1px solid var(--line); font-size:14px; }
+.state .tag { font-size:12px; font-weight:600; padding-top:2px; }
+.state .tag::before { content:""; display:inline-block; width:8px; height:8px; margin-right:6px; vertical-align:1px; }
+.state.ok .tag { color:var(--accent); } .state.ok .tag::before { background:var(--accent); }
+.state.warn .tag { color:var(--warn); } .state.warn .tag::before { background:var(--warn); }
+.state.bad .tag { color:var(--err); } .state.bad .tag::before { background:var(--err); }
+.state.info .tag { color:var(--muted); } .state.info .tag::before { background:var(--line-strong); }
+.state small { display:block; color:var(--muted); font-size:12px; }
+.empty { border:1px dashed var(--line-strong); padding:28px; text-align:left; margin-top:16px; }
+.empty b { font-family:var(--font-serif); font-size:16px; display:block; }
+.empty p { margin:4px 0 12px; color:var(--muted); font-size:14px; }
+
+/* ---- 投影片 ---- */
+.slides { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+.slide { aspect-ratio:16/9; border:1px solid var(--line); position:relative; overflow:hidden; container-type:inline-size; }
+.slide .foot { position:absolute; left:5cqw; right:5cqw; bottom:3.5cqw; display:flex; justify-content:space-between; font-size:1.8cqw; }
+.slide.cover { background:var(--deep); color:var(--on-deep); border-color:var(--deep); }
+.slide.cover .kick { position:absolute; left:5cqw; top:5cqw; font-size:2cqw; color:var(--accent-on-deep); }
+.slide.cover h3 { position:absolute; left:5cqw; bottom:11cqw; font-size:6cqw; color:var(--on-deep); }
+.slide.cover .foot { color:var(--accent-on-deep); }
+.slide.content { background:var(--bg); }
+.slide.content .big { position:absolute; left:5cqw; top:8cqw; font-family:var(--font-serif); font-weight:700; font-size:13cqw; line-height:1; color:var(--accent); }
+.slide.content .big small { display:block; font-size:2.4cqw; color:var(--muted); font-weight:500; margin-top:1.5cqw; }
+.slide.content .side { position:absolute; left:60cqw; top:9cqw; right:5cqw; font-size:2cqw; line-height:1.6; }
+.slide.content .side b { display:block; font-family:var(--font-serif); font-size:2.8cqw; margin-bottom:1cqw; }
+.slide.content .side p { margin:0 0 1.2cqw; color:var(--muted); }
+.slide.content .rule { position:absolute; left:5cqw; right:5cqw; top:33cqw; border-top:1px solid var(--line); }
+.slide.content .note { position:absolute; left:5cqw; top:35cqw; width:50cqw; font-size:1.9cqw; color:var(--muted); }
+.slide.content .foot { color:var(--muted); }
+
+.slides.three { grid-template-columns:repeat(3,1fr); }
+figure { margin:0; }
+figcaption { font-size:13px; color:var(--muted); margin-top:10px; }
+figcaption b { color:var(--ink); font-weight:500; display:block; }
+.slide.content.v-sans .big, .slide.content.v-sans .side b { font-family:var(--font-sans); font-weight:600; letter-spacing:-.02em; }
+.slide.content.v-numsans .big { font-family:var(--font-sans); font-weight:600; letter-spacing:-.02em; }
+
+footer { margin-top:64px; padding-top:16px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; }
+
+@media (max-width: 860px) {
+  .wrap { padding:32px 20px 64px; }
+  header.top { grid-template-columns:1fr; }
+  .sec-head { grid-template-columns:1fr; gap:4px; }
+  .compare, .tools, .slides, .slides.three, .dash-body { grid-template-columns:1fr; }
+  .pal + .pal { padding-left:0; border-left:0; border-top:1px solid var(--line); }
+  .tools > div + div { padding-left:0; border-left:0; border-top:1px solid var(--line); }
+  .kpis { grid-template-columns:1fr 1fr; }
+  .kpi:nth-child(3) { border-left:0; border-top:1px solid var(--line); }
+  .kpi:nth-child(4) { border-top:1px solid var(--line); }
+  .chart { border-right:0; border-bottom:1px solid var(--line); }
+}
+</style>
+</head>
+<body data-palette="a">
+<div class="wrap">
+
+<header class="top">
+  <div>
+    <div class="en">UI Kit · Palette options（已定案 D，僅留存比較紀錄）</div>
+    <h1>配色提案</h1>
+    <p>同一組畫面套四組色票。D 是 C 的背景配上水色 #9FD0DE。漲跌採華人慣例：紅色上漲、綠色下跌。<span class="num">2026/12/10</span></p>
+  </div>
+  <div class="switch" role="group" aria-label="切換配色">
+    <button data-p="a" aria-pressed="true">A 紙與墨藍</button>
+    <button data-p="b" aria-pressed="false">B 杏與湖綠</button>
+    <button data-p="c" aria-pressed="false">C 石與梅</button>
+    <button data-p="d" aria-pressed="false">D 石與水</button>
+  </div>
+</header>
+
+<section>
+  <div class="sec-head">
+    <div class="idx">01 色票並排</div>
+    <div><h2>四組色票，名稱與用途相同，只有色值不同</h2>
+    <p>色條寬度是預估的面積占比。括號內是對主背景的對比度，文字色都在 4.5 以上（WCAG AA）。不用純白當大面積底色，也不用純黑：主要文字對背景的對比度控制在 10–12 之間。</p></div>
+  </div>
+  <div class="compare" id="compare"></div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <div class="idx">02 Dashboard</div>
+    <div><h2>一頁只有一個焦點色</h2>
+    <p>焦點系列用主色，下方填色用焦點填色；比較用的系列一律灰階虛線。漲跌紅漲綠跌，並同時用 ▲▼ 符號，不只靠顏色。</p></div>
+  </div>
+  <div class="dash">
+    <div class="dash-head">
+      <h3>業績總覽 <span class="en">Sales overview</span></h3>
+      <div class="meta num">2026/11/01 – 2026/11/30　·　資料更新 2026/12/01 09:30</div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="label">本月業績 <span class="en">Revenue</span></div><div class="value focus num">12,480,350<span class="unit">元</span></div><div class="delta up num">▲ 4.2%　較上月</div></div>
+      <div class="kpi"><div class="label">新增會員 <span class="en">New members</span></div><div class="value num">1,284<span class="unit">人</span></div><div class="delta down num">▼ 1.8%　較上月</div></div>
+      <div class="kpi"><div class="label">出貨件數 <span class="en">Shipments</span></div><div class="value num">8,921<span class="unit">件</span></div><div class="delta up num">▲ 0.6%　較上月</div></div>
+      <div class="kpi"><div class="label">活躍經銷商 <span class="en">Active dealers</span></div><div class="value num">312<span class="unit">位</span></div><div class="delta num" style="color:var(--muted)">— 持平</div></div>
+    </div>
+    <div class="dash-body">
+      <div class="chart">
+        <div class="legend"><span class="l1">2026 業績</span><span class="l2">2025 同期</span></div>
+        <svg viewBox="0 0 520 220" width="100%" role="img" aria-label="2026 與 2025 每月業績折線圖">
+          <g stroke="var(--line)" stroke-width="1">
+            <line x1="48" y1="20" x2="510" y2="20"/><line x1="48" y1="77" x2="510" y2="77"/>
+            <line x1="48" y1="133" x2="510" y2="133"/>
+          </g>
+          <line x1="48" y1="190" x2="510" y2="190" stroke="var(--line-strong)"/>
+          <text x="40" y="24" text-anchor="end">1,500萬</text><text x="40" y="81" text-anchor="end">1,000萬</text>
+          <text x="40" y="137" text-anchor="end">500萬</text><text x="40" y="194" text-anchor="end">0</text>
+          <polygon fill="var(--accent-fill)" opacity=".55" points="60,190 60,96 101,92 142,84 183,88 224,76 265,70 306,66 347,62 388,58 429,53 470,49 470,190"/>
+          <polyline fill="none" stroke="var(--series-2)" stroke-width="1.5" stroke-dasharray="4 3"
+            points="60,112 101,108 142,104 183,110 224,98 265,96 306,92 347,94 388,88 429,86 470,84"/>
+          <polyline fill="none" stroke="var(--accent)" stroke-width="2.5"
+            points="60,96 101,92 142,84 183,88 224,76 265,70 306,66 347,62 388,58 429,53 470,49"/>
+          <circle cx="470" cy="49" r="4" fill="var(--accent)"/>
+          <text x="466" y="38" text-anchor="end" style="fill:var(--accent);font-weight:600">12,480,350 元</text>
+          <g text-anchor="middle"><text x="60" y="208">1月</text><text x="183" y="208">4月</text><text x="306" y="208">7月</text><text x="429" y="208">10月</text><text x="470" y="208">11月</text></g>
+        </svg>
+      </div>
+      <div>
+        <table>
+          <thead><tr><th>經銷商 <span class="en">Dealer</span></th><th class="r">業績（元）</th><th class="r">占比</th></tr></thead>
+          <tbody>
+            <tr class="hl"><td>台北信義區服務中心</td><td class="r">1,862,400</td><td class="r">14.9%</td></tr>
+            <tr><td>台中北屯區服務中心</td><td class="r">1,204,750</td><td class="r">9.7%</td></tr>
+            <tr><td>Kaohsiung Zuoying Center</td><td class="r">986,300</td><td class="r">7.9%</td></tr>
+            <tr><td>新竹東區服務中心</td><td class="r">742,180</td><td class="r">5.9%</td></tr>
+            <tr><td>其他 308 位</td><td class="r">7,684,720</td><td class="r">61.6%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <div class="idx">03 小工具</div>
+    <div><h2>表單、按鈕與狀態</h2>
+    <p>按鈕是 2px 直角，不用膠囊。狀態一律「色塊＋文字標籤」，空資料要告訴使用者下一步。</p></div>
+  </div>
+  <div class="tools">
+    <div>
+      <div class="field"><label>查詢區間 <span class="en">Date range</span></label><input value="2026/11/01 – 2026/11/30"></div>
+      <div class="field"><label>經銷商編號 <span class="en">Dealer ID</span></label><input value="A10293" ><div class="hint">輸入 6 碼編號，例如 A10293</div></div>
+      <div class="field err"><label>金額上限 <span class="en">Max amount</span></label><input value="1,060,00"><div class="hint">格式不正確：請輸入千分位整數，例如 1,060,000</div></div>
+      <div class="btns"><button class="btn primary">查詢 Search</button><button class="btn secondary">匯出 CSV</button><button class="btn text">清除條件</button></div>
+    </div>
+    <div>
+      <div class="state ok"><div class="tag">完成</div><div>已匯出 1,284 筆會員資料<small class="num">2026/12/10 14:02</small></div></div>
+      <div class="state info"><div class="tag">更新中</div><div>正在讀取 2026/11 出貨資料…<small>通常需要 10–20 秒</small></div></div>
+      <div class="state warn"><div class="tag">資料延遲</div><div>台灣出貨資料隔一個工作天補齊，最新一天數字偏低屬正常<small>Data for the latest day may be incomplete.</small></div></div>
+      <div class="state bad"><div class="tag">錯誤</div><div>無法連線至資料來源，請稍後重試<small>錯誤代碼 SHEET_TIMEOUT</small></div></div>
+      <div class="empty"><b>這個區間沒有訂單</b><p>2026/11/01 – 2026/11/30 查無符合條件的資料。可以放寬日期，或移除經銷商篩選。</p><button class="btn secondary">放寬為近 90 天</button></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <div class="idx">04 投影片</div>
+    <div><h2>深色封面＋淺色內頁</h2>
+    <p>封面用深色，內頁回到主背景；一頁只放一個大數字當焦點。</p></div>
+  </div>
+  <div class="slides">
+    <div class="slide cover">
+      <div class="kick">2026 年度回顧</div>
+      <h3>把數字<br>講成一個故事</h3>
+      <div class="foot"><span>Annual review 2026</span><span class="num">2026/12/10</span></div>
+    </div>
+    <div class="slide content">
+      <div class="big num">+4.2%<small>較上月</small></div>
+      <div class="side"><b>11 月業績回升</b><p>主要來自台北與台中兩區服務中心。</p><p>新增會員略降 1.8%，需觀察 12 月是否延續。</p></div>
+      <div class="rule"></div>
+      <div class="note num">本月業績 12,480,350 元；資料區間 2026/11/01 – 2026/11/30。</div>
+      <div class="foot"><span>業績檢討</span><span>03</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <div class="idx">05 投影片數字字體</div>
+    <div><h2>同一頁的數字，要不要用同一種字體</h2>
+    <p>同一張投影片、同一份內容，只換字體分工。</p></div>
+  </div>
+  <div class="slides three">
+    <figure><div class="slide content v-sans">
+      <div class="big num">+4.2%<small>較上月</small></div>
+      <div class="side"><b>11 月業績回升</b><p>主要來自台北與台中兩區服務中心。</p><p>新增會員略降 1.8%，需觀察 12 月是否延續。</p></div>
+      <div class="rule"></div>
+      <div class="note num">本月業績 12,480,350 元；資料區間 2026/11/01 – 2026/11/30。</div>
+      <div class="foot"><span>業績檢討</span><span>03</span></div>
+    </div><figcaption><b>① 單一字族</b>標題、大數字、內文全用無襯線（Montserrat＋Noto Sans TC），層級只靠字級與字重。</figcaption></figure>
+    <figure><div class="slide content ">
+      <div class="big num">+4.2%<small>較上月</small></div>
+      <div class="side"><b>11 月業績回升</b><p>主要來自台北與台中兩區服務中心。</p><p>新增會員略降 1.8%，需觀察 12 月是否延續。</p></div>
+      <div class="rule"></div>
+      <div class="note num">本月業績 12,480,350 元；資料區間 2026/11/01 – 2026/11/30。</div>
+      <div class="foot"><span>業績檢討</span><span>03</span></div>
+    </div><figcaption><b>② 編輯式（目前做法）</b>標題與唯一的主角數字用襯線，其餘數字用無襯線。</figcaption></figure>
+    <figure><div class="slide content v-numsans">
+      <div class="big num">+4.2%<small>較上月</small></div>
+      <div class="side"><b>11 月業績回升</b><p>主要來自台北與台中兩區服務中心。</p><p>新增會員略降 1.8%，需觀察 12 月是否延續。</p></div>
+      <div class="rule"></div>
+      <div class="note num">本月業績 12,480,350 元；資料區間 2026/11/01 – 2026/11/30。</div>
+      <div class="foot"><span>業績檢討</span><span>03</span></div>
+    </div><figcaption><b>③ 數字一律無襯線</b>襯線只給中文標題；所有阿拉伯數字（含主角數字）都用 Montserrat。</figcaption></figure>
+  </div>
+</section>
+
+<footer>示範數字皆為虛構。挑定一組後，這些色值會寫進公司層 DESIGN.md 與 tokens.css，這一頁屆時改為正式 UI Kit 展示頁。</footer>
+</div>
+
+<script>
+const PALS = {
+  a: { name:'A 紙與墨藍', en:'Paper & Ink',
+       desc:'暖白紙張底＋墨藍焦點。最中性、最像報刊，數字密集的 dashboard 最穩，跟紅綠狀態色完全不衝突。' },
+  b: { name:'B 杏與湖綠', en:'Apricot & Teal',
+       desc:'延續投影片的品牌色：杏色底、深棕文字、湖綠焦點。品牌辨識度最高，溫度最高；湖綠偏綠，要留意和「上漲綠」區分。' },
+  d: { name:'D 石與水', en:'Stone & Water',
+       desc:'C 的石灰底＋水色 #9FD0DE。水色太淺，不能當文字或細線，只當填色與深色封面上的焦點；文字、按鈕、折線改用同色相加深的 #2B6A7B。' },
+  c: { name:'C 石與梅', en:'Stone & Plum',
+       desc:'偏冷的石灰底＋梅紫焦點。最低調、最「顧問感」，焦點色不屬於紅綠藍任何一邊，狀態色最好辨識。' }
+};
+const TOKENS = [
+  ['bg','主背景','大面積底色',46],['surface','表面','表格、面板',24],['ink','主要文字','標題、內文',10],
+  ['muted','次要文字','說明、軸標籤',6],['line','細分隔線','不當文字',4],['accent','焦點色','文字、按鈕、折線',3],['accent-fill','焦點填色','面積、深底上的焦點',2],
+  ['deep','深色','封面、深色區塊',3],['up','上漲','紅，搭配 ▲',1],['down','下跌','綠，搭配 ▼',1],['warn','注意','搭配文字標籤',1]
+];
+function lum(h){const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2];}
+function ratio(a,b){const[x,y]=[lum(a),lum(b)].sort((m,n)=>n-m);return((x+.05)/(y+.05)).toFixed(1);}
+const compare=document.getElementById('compare');
+for(const k of ['a','b','c','d']){
+  const col=document.createElement('div'); col.className='pal'; col.dataset.palette=k; compare.appendChild(col);
+  const cs=getComputedStyle(col); const v=n=>cs.getPropertyValue('--'+n).trim();
+  const bar=TOKENS.map(t=>`<span style="flex:${t[3]};background:${v(t[0])}"></span>`).join('');
+  const rows=TOKENS.map(([n,zh,use])=>{
+    const showR=!['bg','surface','line','deep','accent-fill'].includes(n);
+    return `<div class="sw"><i style="background:${v(n)}"></i><div><b>${zh}</b> <small>${use}</small></div><code>${v(n)}${showR?'　('+ratio(v(n),v('bg'))+')':''}</code></div>`;
+  }).join('');
+  col.innerHTML=`<div class="en">${PALS[k].en}</div><h3>${PALS[k].name}</h3><p class="desc">${PALS[k].desc}</p><div class="ratio">${bar}</div>${rows}`;
+}
+function setPal(k){
+  document.body.dataset.palette=k;
+  document.querySelectorAll('.switch button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===k));
+  history.replaceState(null,'','#'+k);
+}
+document.querySelectorAll('.switch button').forEach(b=>b.addEventListener('click',()=>setPal(b.dataset.p)));
+const fromHash=()=>{const h=location.hash.slice(1); if(PALS[h]) setPal(h);};
+fromHash(); window.addEventListener('hashchange',fromHash);
+</script>
+</body>
+</html>
