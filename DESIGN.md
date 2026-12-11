@@ -31,7 +31,7 @@
 | Token | 值 | 用途 | 對 bg 對比 | 可當文字 |
 |---|---|---|---:|---|
 | `--color-bg` | #EEEDE8 | 主背景、大面積底色 | — | — |
-| `--color-surface` | #F6F5F1 | 表格、面板、輸入框底 | — | — |
+| `--color-surface` | #FBFBF7 | 表格、面板、輸入框底（對 bg 1.13） | — | — |
 | `--color-ink` | #2F3236 | 主要文字、標題 | 10.99 | 是 |
 | `--color-muted` | #5E6266 | 次要文字、說明、軸標籤 | 5.25 | 是 |
 | `--color-line` | #D3D3CD | 細分隔線（裝飾性） | 1.28 | 否 |
@@ -44,7 +44,8 @@
 | `--color-neutral-hover` | #E5E4DF | 次要、圖示、分段按鈕 hover 底 | — | — |
 | `--color-neutral-pressed` | #DBDBD5 | 次要、圖示、分段按鈕按下底 | — | — |
 | `--color-up` | #A33A34 | 上漲（紅） | 5.58 | 是 |
-| `--color-down` | #4D6B35 | 下跌（綠） | 5.16 | 是 |
+| `--color-down` | #2B7530 | 下跌（森林綠） | 4.85 | 是 |
+| `--color-up-mid`／`--color-up-light`／`--color-down-light`／`--color-down-mid` | #C9948E／#DBC0BB／#BDCFBA／#8DB18C | 發散色階中間色：漲跌幅分階色塊，依序 up → up-mid → up-light → surface → down-light → down-mid → down；算法：mid＝主色與 bg 各半混合，light＝主色 25%＋bg 75%，主色改了要照此重算；只當面積，色塊上的字用 ink（最低 4.97）；例外：up-light／down-light 可在 deep 底上當文字（7.47／7.80，例如深底提示框的漲跌字） | — | 否（淺底上）；up-light／down-light 在 deep 底上是 |
 | `--color-err` | #8E2C4A | 系統錯誤（酒紅，與上漲的磚紅區隔） | 6.87 | 是 |
 | `--color-warn` | #86641C | 注意、資料延遲 | 4.65 | 是 |
 | `--color-deep` | #1F3540 | 投影片封面、深色區塊 | — | — |
@@ -168,9 +169,9 @@
 
 ### 表格
 
-- **TB-01 MUST** 表頭 12px `--color-muted`，下方 1px `--color-line-strong`；資料列之間 1px `--color-line`；不使用斑馬紋、不畫直向格線。
+- **TB-01 MUST** 表格底色 `--color-surface`，外框 `--border`，不留透明底（否則與 `--color-bg` 同色、表格浮不出來）；表頭 12px `--color-muted`，下方 1px `--color-line-strong`；資料列之間 1px `--color-line`；不使用斑馬紋、不畫直向格線。
 - **TB-02 MUST** 數字欄靠右、`tabular-nums`；單位寫在表頭（「業績（元）」），儲存格只放數字。
-- **TB-03 SHOULD** 強調列用 `--color-accent-soft` 底色＋整列字重 `--weight-bold`，每張表最多一列。只換底色不夠：它與 `--color-surface` 的明度差只有 1.10:1，灰階下會消失（C-10）。
+- **TB-03 SHOULD** 強調列用 `--color-accent-soft` 底色＋整列字重 `--weight-bold`，每張表最多一列。只換底色不夠：它與 `--color-surface` 的明度差只有 1.16:1，灰階下會消失（C-10）。
 
 ### KPI
 
@@ -351,3 +352,5 @@ node ~/.claude/company/ui-kit/check.js <檔案或資料夾>
 | 2026-12-10 | 焦點 KPI 放第一個並放大為 40px（K-03） | 灰階測試發現 accent 色的焦點數字比 ink 色的一般數字淡，焦點層級反轉 |
 | 2026-12-10 | 下拉選單改為自訂 listbox 元件（F-05、F-07）；新增 C-10；強調列加粗 | 原生下拉面板是系統樣式，風格落差大；灰階測試發現強調列底色與一般列明度差只有 1.10:1 |
 | 2026-12-10 | 新增四個互動狀態 token 與 B-05／B-06／F-06；交付前檢查加入灰階測試 | 原規則只寫「hover 只變色」沒寫變成哪個色，AI 會自編色值；參考〈Color for Designers〉的狀態與灰階檢查建議 |
+| 2026-12-11 | 下跌色改為森林綠 #2B7530，分階色 down-mid／down-light 依同算法重算；surface 改為 #FBFBF7，表格實際套用 surface 底＋細框（TB-01） | 舊橄欖綠在米色底上區別度低；原提案 #2E7D32 對 bg 只有 4.37:1，不足 4.5，故加深同色相。surface 與 bg 原本只差 1.07:1，表格不夠突出 |
+| 2026-12-11 | 新增發散色階中間色 `--color-up-mid`、`--color-up-light`、`--color-down-light`、`--color-down-mid` | 漲跌幅分階圖（例如成長率 treemap）需要介於 up／down 與 surface 之間的淺色；集中在 tokens 定義，避免各專案自行混色，色塊上 ink 字對比皆 ≥ 4.5 |
