@@ -145,7 +145,7 @@ table.data th:last-child, table.data td:last-child { padding-right:var(--space-2
 .kpi { padding:var(--space-4) var(--space-4) var(--space-4) 0; }
 .kpi + .kpi { padding-left:var(--space-4); border-left:1px solid var(--color-line); }
 .kpi .label { font-size:var(--text-sm); color:var(--color-muted); }
-.kpi .value { font-family:var(--font-serif); font-weight:var(--weight-bold); font-size:var(--text-2xl); line-height:var(--leading-tight); margin-top:var(--space-1); font-variant-numeric:tabular-nums; }
+.kpi .value { font-family:var(--font-num); font-weight:var(--weight-num); font-size:var(--text-2xl); line-height:var(--leading-tight); margin-top:var(--space-1); font-variant-numeric:tabular-nums; }
 .kpi .value.focus { color:var(--color-accent); }
 /* 焦點 KPI（K-03）：放第一個、數字大一級；accent 在灰階下比 ink 淡，靠尺寸與位置維持焦點（C-10） */
 .kpi.lead .value { font-size:var(--text-3xl); }
@@ -187,7 +187,7 @@ table.data th:last-child, table.data td:last-child { padding-right:var(--space-2
 .pair .tag.no { color:var(--color-err); } .pair .tag.yes { color:var(--color-accent); }
 .pair .stage { min-height:120px; display:flex; align-items:center; gap:var(--space-3); flex-wrap:wrap; padding:var(--space-3); background:var(--color-surface); border:1px solid var(--color-line); }
 .yes-kpi .label { font-size:var(--text-sm); color:var(--color-muted); }
-.yes-kpi .value { font-family:var(--font-serif); font-weight:var(--weight-bold); font-size:var(--text-2xl); line-height:1.2; }
+.yes-kpi .value { font-family:var(--font-num); font-weight:var(--weight-num); font-size:var(--text-2xl); line-height:1.2; }
 
 /* ---- Dashboard 範例 ---- */
 .dash-head { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:var(--space-3); padding-bottom:var(--space-3); }
@@ -208,7 +208,7 @@ svg.chart { display:block; width:100%; min-width:480px; max-width:640px; }
 .slides { display:grid; grid-template-columns:1fr; gap:var(--space-6); }
 .slide { aspect-ratio:16 / 9; position:relative; overflow:hidden; border:1px solid var(--color-line); container-type:inline-size; background:var(--color-bg); }
 /* 投影片字級依 1920 基準換算：20px=1.04cqw、28px=1.46cqw、40px=2.08cqw、64px=3.33cqw */
-.slide h3, .slide .side b { font-family:var(--font-slide-title); }
+.slide h3, .slide .side b { font-family:var(--font-serif); }
 .slide .foot { position:absolute; left:5cqw; right:5cqw; bottom:3.5cqw; display:flex; justify-content:space-between; font-size:1.04cqw; color:var(--color-muted); font-variant-numeric:tabular-nums; }
 .slide.cover { background:var(--color-deep); border-color:var(--color-deep); color:var(--color-on-deep); }
 .slide.cover .kick { position:absolute; left:5cqw; top:5cqw; font-size:1.46cqw; color:var(--color-accent-on-deep); }
@@ -345,17 +345,17 @@ footer { margin-top:var(--space-8); padding-top:var(--space-4); border-top:1px s
 
 <section id="type">
   <div class="sec-head"><div class="idx">02</div><h2>字體</h2>
-    <p>三個字族，各司其職。內文的拉丁字與數字自動用 Montserrat，中文落到 Noto Sans TC。</p>
-    <p class="rule-ref">T-01 – T-09</p></div>
+    <p>英文字母與數字一律 Montserrat；中文標題落到 Noto Serif TC，內文落到 Noto Sans TC。</p>
+    <p class="rule-ref">T-01 – T-09（T-06：英文與數字一律 Montserrat）</p></div>
   <div class="sec-body">
     <div class="fam">
-      <div><div><code class="tok">--font-serif</code></div><div class="glyph" style="font-family:var(--font-serif);font-weight:700">永</div><b>Noto Serif TC</b><p class="small muted">中文標題；dashboard KPI 主角數字</p></div>
+      <div><div><code class="tok">--font-serif</code></div><div class="glyph" style="font-family:var(--font-serif);font-weight:700">永 Aa</div><b>Noto Serif TC ＋ Montserrat</b><p class="small muted">標題：中文襯線，英文與數字 Montserrat</p></div>
       <div><div><code class="tok">--font-sans</code></div><div class="glyph" style="font-family:var(--font-sans)">永 Aa</div><b>Noto Sans TC ＋ Montserrat</b><p class="small muted">內文、介面、表格</p></div>
-      <div><div><code class="tok">--font-num</code></div><div class="glyph num" style="font-family:var(--font-num);font-weight:600">0123</div><b>Montserrat</b><p class="small muted">投影片的所有數字</p></div>
+      <div><div><code class="tok">--font-num</code></div><div class="glyph num" style="font-family:var(--font-num);font-weight:600">0123</div><b>Montserrat</b><p class="small muted">主角數字：KPI、投影片大數字</p></div>
     </div>
 
     <h3 class="sub">介面字級</h3>
-    <div class="scale-row"><code>--text-3xl 40</code><span style="font-family:var(--font-serif);font-weight:700;font-size:var(--text-3xl);line-height:1.2">頁面主標題</span></div>
+    <div class="scale-row"><code>--text-3xl 40</code><span style="font-family:var(--font-serif);font-weight:700;font-size:var(--text-3xl);line-height:1.2">頁面主標題 <span lang="en">Overview</span></span></div>
     <div class="scale-row"><code>--text-2xl 32</code><span style="font-family:var(--font-serif);font-weight:700;font-size:var(--text-2xl);line-height:1.2">頁面標題 <span class="num">12,480,350</span></span></div>
     <div class="scale-row"><code>--text-xl 24</code><span style="font-family:var(--font-serif);font-weight:700;font-size:var(--text-xl)">頁面次標題</span></div>
     <div class="scale-row"><code>--text-lg 20</code><span style="font-family:var(--font-serif);font-weight:700;font-size:var(--text-lg)">區塊標題</span></div>
@@ -363,11 +363,11 @@ footer { margin-top:var(--space-8); padding-top:var(--space-4); border-top:1px s
     <div class="scale-row"><code>--text-sm 14</code><span style="font-size:var(--text-sm)">表格、表單與次要內文 <span lang="en">Secondary text</span></span></div>
     <div class="scale-row"><code>--text-xs 12</code><span style="font-size:var(--text-xs);color:var(--color-muted)">註解、圖表軸、表頭（最小字級）</span></div>
 
-    <h3 class="sub">數字字體分工</h3>
+    <h3 class="sub">數字字體</h3>
     <div class="two">
       <div><div class="kicker">Dashboard · 小工具</div>
         <div class="kpi" style="padding-left:0"><div class="label">本月業績</div><div class="value focus">12,480,350<span class="unit">元</span></div><div class="delta up">▲ 4.2%　較上月</div></div>
-        <p class="small muted">主角數字 Noto Serif TC；其他數字 Montserrat。</p></div>
+        <p class="small muted">主角數字 Montserrat 600；其他數字也是 Montserrat。</p></div>
       <div><div class="kicker">投影片</div>
         <div style="font-family:var(--font-num);font-weight:600;font-size:56px;line-height:1.1;color:var(--color-up);letter-spacing:-.02em" class="num">▲ 4.2%</div>
         <p class="small muted" style="margin-top:var(--space-2)">所有阿拉伯數字都用 Montserrat；漲跌即使是焦點也用紅漲綠跌＋▲▼（C-06）。</p></div>
@@ -588,7 +588,7 @@ footer { margin-top:var(--space-8); padding-top:var(--space-4); border-top:1px s
 
 <section>
   <div class="sec-head"><div class="idx">10</div><h2>範例：投影片</h2>
-    <p>每頁依敘事目的選版式，連續兩頁不重複。所有數字 Montserrat，襯線只給中文標題。</p>
+    <p>每頁依敘事目的選版式，連續兩頁不重複。英文與數字 Montserrat，襯線只給中文標題。</p>
     <p class="rule-ref">§10.3、T-06</p></div>
   <div class="sec-body slides">
     <figure><div class="slide cover"><div class="kick">2026 年度回顧</div><h3>把數字<br>講成一個故事</h3><div class="foot"><span lang="en">Annual review 2026</span><span>2026/12/10</span></div></div><figcaption>建立主題：深色滿版，標題壓在下方</figcaption></figure>

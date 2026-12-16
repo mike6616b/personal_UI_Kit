@@ -75,11 +75,11 @@
 
 | Token | 字體 | 用途 |
 |---|---|---|
-| `--font-serif` | Noto Serif TC | 中文標題；dashboard 的 KPI 主角數字 |
+| `--font-serif` | Montserrat → Noto Serif TC | 標題：中文自動走襯線，標題中的英文與數字走 Montserrat |
 | `--font-sans` | Montserrat → Noto Sans TC | 內文、介面、表格；拉丁字與數字自動用 Montserrat，中文落到 Noto Sans TC |
-| `--font-num` | Montserrat | 投影片的所有數字 |
-| `--font-slide-title` | Montserrat → Noto Serif TC | 投影片標題：中文自動走襯線，標題中的數字與英文走 Montserrat |
-| `--font-mono` | 系統等寬字 | 只用於程式碼區塊 |
+| `--font-num` | Montserrat | 主角數字：dashboard KPI、投影片大數字（600） |
+| `--font-slide-title` | 同 `--font-serif` | 舊名，保留相容；新寫的程式直接用 `--font-serif` |
+| `--font-mono` | 系統等寬字 | 只用於程式碼區塊（T-06 的唯一例外） |
 
 載入方式（Google Fonts）：
 
@@ -88,7 +88,7 @@
 ```
 
 - **T-01 MUST** 只使用 Noto Serif TC、Noto Sans TC、Montserrat 三個字族；`--font-mono` 只用於程式碼區塊。Microsoft JhengHei、Inter、Roboto、系統字體只能出現在 fallback。
-- **T-02 MUST** 字重只用 400、500、600（僅 Montserrat 數字）、700（Noto Serif TC 標題；Noto Sans TC 粗體強調）。
+- **T-02 MUST** 字重只用 400、500、600（僅 Montserrat 主角數字）、700（標題，含標題中的 Montserrat 英文與數字；Noto Sans TC 粗體強調）。
 - **T-03 MUST** 所有會被比較的數字（表格、KPI、圖表標籤）加 `font-variant-numeric: tabular-nums`，表格數字欄靠右對齊。
 - **T-04 MUST** 中文不加字距（`letter-spacing` 為 0）、不轉大寫；`text-transform: uppercase` 只用於英文小標籤，且 `letter-spacing` ≤ 0.04em。
 - **T-05 MUST** 不使用斜體強調中文；強調用字重 500／700 或焦點色。
@@ -97,11 +97,11 @@
 
 | 場景 | 主角數字 | 其他數字 |
 |---|---|---|
-| Dashboard、小工具 | `--font-serif` 700（KPI 大數字） | `--font-sans`（Montserrat） |
+| Dashboard、小工具 | `--font-num`（Montserrat 600） | `--font-sans`（Montserrat） |
 | 投影片 | `--font-num`（Montserrat 600） | `--font-num` |
-| 文件站 | 不設主角數字 | `--font-sans` |
+| 文件站 | 不設主角數字 | `--font-sans`（Montserrat） |
 
-- **T-06 MUST** 投影片中**所有阿拉伯數字**使用 Montserrat；Noto Serif TC 只能用於中文字。投影片標題一律用 `--font-slide-title`，讓標題裡的數字（「11 月」）也是 Montserrat。同一張投影片內，同類數據不得出現兩種字體。
+- **T-06 MUST** 所有場景的**英文字母與阿拉伯數字**一律使用 Montserrat；Noto Serif TC、Noto Sans TC 只負責中文字。做法是字體堆疊永遠把 Montserrat 排第一（tokens 都已如此），讓中文自動落到 Noto 字族；不得直接寫 `font-family: "Noto Serif TC"` 或 `"Noto Sans TC"` 開頭的堆疊。唯一例外是 `--font-mono` 的程式碼區塊。同一畫面內，同類數據不得出現兩種字體。
 
 ### 3.3 字級
 
@@ -175,7 +175,7 @@
 
 ### KPI
 
-- **K-01 MUST** 結構：標籤（14px `--color-muted`）→ 數字（`--font-serif` 700, 32px）＋單位（14px `--color-muted`）→ 變化（▲▼＋百分比＋比較基準）。
+- **K-01 MUST** 結構：標籤（14px `--color-muted`）→ 數字（`--font-num` 600, 32px）＋單位（14px `--color-muted`）→ 變化（▲▼＋百分比＋比較基準）。
 - **K-02 MUST** KPI 之間用 1px 直線分隔，不用個別卡片框；最重要的一個數字用 `--color-accent`，其餘 `--color-ink`。
 - **K-03 MUST** 焦點 KPI 不能只靠 `--color-accent` 標示：`--color-accent` 對背景 5.19:1，比 `--color-ink` 的 10.99:1 淺，灰階下看起來反而比較不重要（C-10）。因此焦點 KPI 放在第一個，數字放大一級為 `--text-3xl`（40px），欄寬加大到能完整顯示、不換行；其餘 KPI 維持 32px。寬度不足 900px 時焦點 KPI 獨佔一列，其餘並排；不足 480px 時全部單欄。
 
@@ -255,7 +255,7 @@
 ### 10.1 Dashboard
 
 - 密度優先：表格 14px、列高 36–40px；一頁先放 KPI 列，再放趨勢圖，最後放明細表。
-- 每頁一個焦點（C-09）；KPI 主角數字用 `--font-serif`。
+- 每頁一個焦點（C-09）；KPI 主角數字用 `--font-num`（Montserrat 600）。
 - 必須顯示資料區間與更新時間（ST-04）；篩選條件常駐在頁首，不藏在選單裡。
 
 ### 10.2 小工具（表單、查詢、匯出）
@@ -349,8 +349,9 @@ node ~/.claude/company/ui-kit/check.js <檔案或資料夾>
 | 2026-12-10 | 錯誤色改為酒紅 #8E2C4A；圖表比較系列加深為 #6E7174；新增 `--font-slide-title` | ui-reviewer 審查：上漲與錯誤同色無法區分、比較系列壓在面積上對比不足、投影片標題中的數字不符 T-06 |
 | 2026-12-10 | UI Kit 納入 git repo `personal_UI_Kit`；DESIGN.md 實體檔移入 ui-kit 目錄，原路徑改為 symlink | 讓規範有版本紀錄，並可同步到其他裝置 |
 | 2026-12-10 | `Desktop/Claude/DESIGN.md` 改為指向本檔 | 移除重複內容，避免兩份規範分歧 |
-| 2026-12-10 | 焦點 KPI 放第一個並放大為 40px（K-03） | 灰階測試發現 accent 色的焦點數字比 ink 色的一般數字淡，焦點層級反轉 |
-| 2026-12-10 | 下拉選單改為自訂 listbox 元件（F-05、F-07）；新增 C-10；強調列加粗 | 原生下拉面板是系統樣式，風格落差大；灰階測試發現強調列底色與一般列明度差只有 1.10:1 |
 | 2026-12-10 | 新增四個互動狀態 token 與 B-05／B-06／F-06；交付前檢查加入灰階測試 | 原規則只寫「hover 只變色」沒寫變成哪個色，AI 會自編色值；參考〈Color for Designers〉的狀態與灰階檢查建議 |
-| 2026-12-11 | 下跌色改為森林綠 #2B7530，分階色 down-mid／down-light 依同算法重算；surface 改為 #FBFBF7，表格實際套用 surface 底＋細框（TB-01） | 舊橄欖綠在米色底上區別度低；原提案 #2E7D32 對 bg 只有 4.37:1，不足 4.5，故加深同色相。surface 與 bg 原本只差 1.07:1，表格不夠突出 |
+| 2026-12-10 | 下拉選單改為自訂 listbox 元件（F-05、F-07）；新增 C-10；強調列加粗 | 原生下拉面板是系統樣式，風格落差大；灰階測試發現強調列底色與一般列明度差只有 1.10:1 |
+| 2026-12-10 | 焦點 KPI 放第一個並放大為 40px（K-03） | 灰階測試發現 accent 色的焦點數字比 ink 色的一般數字淡，焦點層級反轉 |
 | 2026-12-11 | 新增發散色階中間色 `--color-up-mid`、`--color-up-light`、`--color-down-light`、`--color-down-mid` | 漲跌幅分階圖（例如成長率 treemap）需要介於 up／down 與 surface 之間的淺色；集中在 tokens 定義，避免各專案自行混色，色塊上 ink 字對比皆 ≥ 4.5 |
+| 2026-12-11 | 下跌色改為森林綠 #2B7530，分階色 down-mid／down-light 依同算法重算；surface 改為 #FBFBF7，表格實際套用 surface 底＋細框（TB-01） | 舊橄欖綠在米色底上區別度低；原提案 #2E7D32 對 bg 只有 4.37:1，不足 4.5，故加深同色相。surface 與 bg 原本只差 1.07:1，表格不夠突出 |
+| 2026-12-16 | 英文與數字全場景統一為 Montserrat：`--font-serif` 改為 Montserrat → Noto Serif TC；dashboard KPI 主角數字改用 `--font-num` 600；`--font-slide-title` 併入 `--font-serif` | 取代 2026-12-10「dashboard KPI 主角數字保留襯線」的決定；同一畫面英文與數字只用一種字體，各場景一致 |

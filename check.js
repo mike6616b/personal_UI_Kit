@@ -101,11 +101,12 @@ function check(file) {
       if (!/^rgba\(\s*31\s*,\s*53\s*,\s*64/i.test(m[0])) push('error', 'C-03', reg.start + m.index, `非 token 的 rgb 色值：${m[0]}`);
     }
     // 字體
-    const ff = /font-family\s*:\s*([^;"}]+)/gi;
+    const ff = /font-family\s*:\s*([^;}]+)/gi; // 片段已限定在 CSS 範圍內，引號開頭的堆疊也要能抓到
     while ((m = ff.exec(t))) {
       const first = m[1].split(',')[0].trim().replace(/^["']|["']$/g, '').toLowerCase();
       if (first.startsWith('var(--font-')) continue;
       if (!FONT_OK.includes(first)) push('error', 'T-01', reg.start + m.index, `字體不在清單內：${m[1].trim()}`);
+      else if (first === 'noto serif tc' || first === 'noto sans tc') push('error', 'T-06', reg.start + m.index, `英文與數字要走 Montserrat：堆疊要以 Montserrat 開頭，或改用 var(--font-*)：${m[1].trim()}`);
     }
     // transition 只允許顏色類屬性
     const tr = /transition\s*:\s*([^;"}]+)/gi;

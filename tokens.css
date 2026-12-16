@@ -38,11 +38,12 @@
   --color-overlay:         rgba(31, 53, 64, .45); /* 對話框遮罩，取自 --color-deep */
 
   /* ---- 字體 ---- */
-  --font-serif: "Noto Serif TC", "Songti TC", serif;                 /* 中文標題；dashboard KPI 主角數字 */
+  /* 所有字族都把 Montserrat 排第一：英文字母與阿拉伯數字一律 Montserrat，中文才落到 Noto 字族 */
+  --font-serif: "Montserrat", "Noto Serif TC", "Songti TC", serif;   /* 標題：中文走襯線，英文與數字走 Montserrat */
   --font-sans:  "Montserrat", "Noto Sans TC", "PingFang TC", sans-serif; /* 內文：拉丁字與數字走 Montserrat，中文落到 Noto Sans TC */
-  --font-num:   "Montserrat", "Noto Sans TC", sans-serif;             /* 投影片所有數字 */
-  --font-slide-title: "Montserrat", "Noto Serif TC", serif;          /* 投影片標題：中文走襯線，標題內的數字與英文走 Montserrat */
-  --font-mono:  ui-monospace, "SF Mono", Menlo, monospace;            /* 只用於程式碼區塊 */
+  --font-num:   "Montserrat", "Noto Sans TC", sans-serif;             /* 主角數字：KPI、投影片大數字（字重 600） */
+  --font-slide-title: var(--font-serif);                              /* 舊名，與 --font-serif 相同，保留相容 */
+  --font-mono:  ui-monospace, "SF Mono", Menlo, monospace;            /* 只用於程式碼區塊（唯一不走 Montserrat 的例外：程式碼需要等寬對齊） */
 
   --weight-regular: 400;
   --weight-medium:  500;
