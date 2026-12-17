@@ -89,7 +89,13 @@
 
 - **T-01 MUST** 只使用 Noto Serif TC、Noto Sans TC、Montserrat 三個字族；`--font-mono` 只用於程式碼區塊。Microsoft JhengHei、Inter、Roboto、系統字體只能出現在 fallback。
 - **T-02 MUST** 字重只用 400、500、600（僅 Montserrat 主角數字）、700（標題，含標題中的 Montserrat 英文與數字；Noto Sans TC 粗體強調）。
-- **T-03 MUST** 所有會被比較的數字（表格、KPI、圖表標籤）加 `font-variant-numeric: tabular-nums`，表格數字欄靠右對齊。
+- **T-03 MUST** 數字寬度依情境選擇（Montserrat 預設為比例數字，加 `tabular-nums` 切成等寬）：
+
+  | 用等寬 `tabular-nums` | 用比例（預設，或 `proportional-nums`） |
+  |---|---|
+  | 表格數字欄（靠右對齊）、KPI 數值與漲跌幅、圖表軸與資料標籤、會即時變動的數字（計數器、時間、倒數）、頁碼、日期區間等需上下對齊的數字 | 內文與說明句中的數字、標題中的數字、投影片主角大數字（`.big`，等寬會讓「1」兩側留出明顯空隙） |
+
+  判斷原則：數字會和上下列比較、或數值會變動時用等寬；單獨出現、以閱讀為主時用比例。
 - **T-04 MUST** 中文不加字距（`letter-spacing` 為 0）、不轉大寫；`text-transform: uppercase` 只用於英文小標籤，且 `letter-spacing` ≤ 0.04em。
 - **T-05 MUST** 不使用斜體強調中文；強調用字重 500／700 或焦點色。
 
@@ -355,3 +361,4 @@ node ~/.claude/company/ui-kit/check.js <檔案或資料夾>
 | 2026-12-11 | 新增發散色階中間色 `--color-up-mid`、`--color-up-light`、`--color-down-light`、`--color-down-mid` | 漲跌幅分階圖（例如成長率 treemap）需要介於 up／down 與 surface 之間的淺色；集中在 tokens 定義，避免各專案自行混色，色塊上 ink 字對比皆 ≥ 4.5 |
 | 2026-12-11 | 下跌色改為森林綠 #2B7530，分階色 down-mid／down-light 依同算法重算；surface 改為 #FBFBF7，表格實際套用 surface 底＋細框（TB-01） | 舊橄欖綠在米色底上區別度低；原提案 #2E7D32 對 bg 只有 4.37:1，不足 4.5，故加深同色相。surface 與 bg 原本只差 1.07:1，表格不夠突出 |
 | 2026-12-16 | 英文與數字全場景統一為 Montserrat：`--font-serif` 改為 Montserrat → Noto Serif TC；dashboard KPI 主角數字改用 `--font-num` 600；`--font-slide-title` 併入 `--font-serif` | 取代 2026-12-10「dashboard KPI 主角數字保留襯線」的決定；同一畫面英文與數字只用一種字體，各場景一致 |
+| 2026-12-17 | T-03 改為依情境選數字寬度：比較與變動的數字用 `tabular-nums`，內文、標題與投影片主角大數字用比例數字 | 原規則只規定哪裡用等寬，未說其他情境；投影片 13cqw 大數字用等寬時「1」兩側空隙明顯 |
