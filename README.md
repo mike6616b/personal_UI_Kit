@@ -28,6 +28,8 @@
 
 可操作示範：[手機密集操作：訓練組數列](https://mike6616b.github.io/personal_UI_Kit/#mobile-dense)。資料為虛構，重新整理會重設。
 
+研究情境：[營運情境比較](https://mike6616b.github.io/personal_UI_Kit/#research-scenarios)。見 DESIGN.md §10.6：模型選擇是否展示元件，經驗證的資料與固定公式分開；無 JavaScript 仍可用表格比較。
+
 ## 使用
 
 ```bash

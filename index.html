@@ -290,6 +290,22 @@ footer { margin-top:var(--space-8); padding-top:var(--space-4); border-top:1px s
 .workout-dialog::backdrop { background:var(--color-overlay); }
 .workout-dialog p { margin-top:var(--space-2); }
 .workout-dialog .workout-remove { background:var(--color-err); color:var(--color-surface); }
+
+.research-controls:not([hidden]) { display:flex; flex-wrap:wrap; gap:var(--space-2); margin-block:var(--space-3); }
+.research-controls button { min-height:44px; padding:var(--space-2) var(--space-3); border:var(--border-strong); border-radius:var(--radius); color:var(--color-ink); background:transparent; font:inherit; font-size:var(--text-sm); cursor:pointer; }
+.research-controls button:hover { background:var(--color-neutral-hover); }
+.research-controls button:active { background:var(--color-neutral-pressed); }
+.research-controls button[aria-pressed="true"] { color:var(--color-surface); background:var(--color-accent); }
+.research-controls button[aria-pressed="true"]:hover { background:var(--color-accent-hover); }
+.research-controls button[aria-pressed="true"]:active { background:var(--color-accent-pressed); }
+.research-result { margin-block:var(--space-3); font-variant-numeric:tabular-nums; }
+.research-table { width:100%; border-collapse:collapse; border:var(--border); background:var(--color-surface); margin-block:var(--space-3); font-size:var(--text-sm); }
+.research-table caption { text-align:left; padding-block:var(--space-2); color:var(--color-muted); }
+.research-table th, .research-table td { padding:var(--space-2); text-align:left; border-bottom:var(--border); }
+.research-table thead th { color:var(--color-muted); font-size:var(--text-xs); border-bottom:var(--border-strong); }
+.research-table th:not(:first-child), .research-table td { text-align:right; }
+.research-table td { white-space:nowrap; font-variant-numeric:tabular-nums; }
+@media print { .research-controls:not([hidden]), .research-result { display:none; } }
 </style>
 <!-- 反例專用樣式：故意違反規範，供「不這樣做」對照；check.js 會略過此區塊 -->
 <style data-check-ignore>
@@ -312,7 +328,7 @@ footer { margin-top:var(--space-8); padding-top:var(--space-4); border-top:1px s
   <nav aria-label="頁內導覽">
     <a href="#color">色彩</a><a href="#type">字體</a><a href="#space">間距</a>
     <a href="#comp">元件</a><a href="#state">狀態</a><a href="#format">格式</a>
-    <a href="#i18n">雙語</a><a href="#dont">對照</a><a href="#examples">範例</a><a href="#mobile-dense">手機密集操作</a>
+    <a href="#i18n">雙語</a><a href="#dont">對照</a><a href="#examples">範例</a><a href="#mobile-dense">手機密集操作</a><a href="#research-scenarios">研究情境</a>
     <button id="gray-toggle" class="btn secondary sm gray-toggle" type="button" aria-pressed="false">灰階檢視</button>
   </nav>
 </header>
@@ -602,6 +618,33 @@ footer { margin-top:var(--space-8); padding-top:var(--space-4); border-top:1px s
 </section>
 
 
+<section id="research-scenarios" aria-labelledby="research-title">
+  <div class="sec-head">
+    <div class="idx">研究報告</div>
+    <h2 id="research-title">營運情境比較</h2>
+    <p>需求放緩後，調低產能，哪一期的試算結果會變？</p>
+  </div>
+  <div class="sec-body">
+    <p id="research-source" class="small muted">來源：UI Kit 虛構樣本 v1.0；期間為第 1、2 年，無實際更新時間，不是公司預測。</p>
+    <div class="research-controls" id="research-controls" role="group" aria-label="選擇情境" hidden>
+      <button type="button" data-research="base" aria-pressed="true">查看基準</button>
+      <button type="button" data-research="slow" aria-pressed="false">調低需求</button>
+      <button type="button" data-research="limited" aria-pressed="false">再調低產能</button>
+    </div>
+    <p id="research-result" class="research-result" role="status" aria-atomic="true" hidden></p>
+    <table class="research-table" aria-describedby="research-source research-formula">
+      <caption>各情境的假設與結果（第 1 年／第 2 年）</caption>
+      <thead><tr><th scope="col">情境</th><th scope="col">可用產能（件）</th><th scope="col">需求（件）</th><th scope="col">估計出貨（件）</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">基準</th><td>100／130</td><td>110／120</td><td>100／120</td></tr>
+        <tr><th scope="row">需求放緩</th><td>100／130</td><td>95／105</td><td>95／105</td></tr>
+        <tr><th scope="row">需求與產能下修</th><td>90／117</td><td>95／105</td><td>90／105</td></tr>
+      </tbody>
+    </table>
+    <p id="research-formula" class="small muted">試算公式：出貨取可用產能與需求較小值。未納入庫存、良率及交付時程。從需求放緩切到產能下修，第 1 年少 5 件，第 2 年仍是 105 件，因為需求不變且產能仍有餘裕。</p>
+  </div>
+</section>
+
 <section id="mobile-dense">
   <div class="sec-head"><div class="idx">11</div><h2>範例：手機密集操作</h2>
     <p>組數和操作放同一列。平時只顯示數值；需要更正時才展開表單。</p>
@@ -719,5 +762,6 @@ document.querySelectorAll('[data-select]').forEach(root=>{
 });
 </script>
 <script src="mobile-dense.js"></script>
+<script src="research-scenarios.js"></script>
 </body>
 </html>
