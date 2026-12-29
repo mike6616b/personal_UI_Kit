@@ -10,6 +10,10 @@ const TOKENS_FILE = path.join(__dirname, 'tokens.css');
 const tokenHex = new Set(
   (fs.readFileSync(TOKENS_FILE, 'utf8').match(/#[0-9a-f]{6}\b/gi) || []).map(h => h.toUpperCase())
 );
+// 介面字級階梯（T-10），直接讀 tokens.css 的 --text-*
+const TEXT_SCALE = new Set(
+  [...fs.readFileSync(TOKENS_FILE, 'utf8').matchAll(/--text-[\w-]+\s*:\s*(\d+(?:\.\d+)?)px/g)].map(m => parseFloat(m[1]))
+);
 const FONT_OK = ['montserrat', 'noto serif tc', 'noto sans tc', 'inherit', 'ui-monospace', 'monospace', 'sf mono', 'menlo'];
 
 function collectFiles(p, out) {
@@ -78,6 +82,15 @@ function check(file) {
     // 字級小於 12px
     const fs12 = /font-size\s*:\s*(\d+(?:\.\d+)?)px/gi;
     while ((m = fs12.exec(t))) if (parseFloat(m[1]) < 12) push('warn', 'T-07', reg.start + m.index, `字級小於 12px：${m[0]}`);
+    // 字級不在階梯上（同一行註明「T-10 例外」者略過）
+    const fsz = /(?<![\w-])font(?:-size)?\s*:\s*(?:[^;{}"]*?\s)?(\d*\.?\d+)(px|rem)(?![\w.])/gi;
+    while ((m = fsz.exec(t))) {
+      const n = parseFloat(m[1]) * (m[2].toLowerCase() === 'rem' ? 16 : 1);
+      if (n < 12 || TEXT_SCALE.has(n)) continue; // 小於 12px 由 T-07 回報
+      const eol = t.indexOf('\n', m.index);
+      if (/T-10 例外/.test(t.slice(t.lastIndexOf('\n', m.index) + 1, eol < 0 ? t.length : eol))) continue;
+      push('warn', 'T-10', reg.start + m.index, `字級不在階梯上：${m[0].trim()}`);
+    }
     // 具名色
     const NAMED = /^(?:red|blue|green|purple|cyan|aqua|magenta|fuchsia|lime|yellow|orange|pink|violet|indigo|teal|navy|gray|grey|silver|gold|maroon|olive)$/i;
     const decl = /(?:^|[;{\s])(?:color|background(?:-color)?|fill|stroke|outline(?:-color)?|border(?:-[a-z]+)*)\s*:\s*([^;"}]*)/gi;
